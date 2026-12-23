@@ -283,8 +283,8 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
   position:absolute;z-index:2;left:50%;top:calc(54% + 30px);transform:translate(-50%,-50%);
   display:flex;align-items:center;justify-content:center;pointer-events:none;
 }
-.field-cards{display:flex;justify-content:center;min-height:92px;align-items:center}
-.field-cards .card{margin-left:-26px}
+.field-cards{display:flex;justify-content:center;min-height:88px;align-items:center}
+.field-cards .card{margin-left:-20px}
 .field-cards .card:first-child{margin-left:0}
 /* 場が流れる時の演出用：流れたカードの写しを場と同じ位置に出し、
    横へスライドしながら消す（JSのanimateで動かす。席・吹き出しより下） */
@@ -317,7 +317,14 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
 .card.joker{color:var(--joker)}
 .card.joker .cr{font-size:12px;letter-spacing:.5px;writing-mode:vertical-rl;top:7px;left:5px}
 .card.joker .cbig{font-size:24px}
-.field-cards .card{width:64px;height:92px}
+.field-cards .card{width:62px;height:88px}
+/* 場のカードは数字とマークを大きく描く（小さいマークは出さない）。
+   数字は上部、マークは中央下寄り。重なっても左側の数字が見えるよう左寄せにする */
+.field-cards .card .cr{top:5px;left:8px;font-size:30px}
+.field-cards .card .cs{display:none}
+.field-cards .card .cbig{right:auto;left:50%;bottom:7px;transform:translateX(-50%);font-size:42px;opacity:1}
+.field-cards .card.joker .cr{font-size:15px;top:8px;left:7px}
+.field-cards .card.joker .cbig{font-size:38px}
 
 /* player's hand along the bottom */
 .player-zone{
@@ -327,7 +334,6 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
 .player-zone.turn{border-color:var(--accent)}
 .hand-col{position:relative;min-width:0;display:flex;flex-direction:column}
 .player-head{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:0;min-height:22px;font-size:16px;white-space:nowrap;overflow:hidden}
-.player-head .nm{font-weight:800;white-space:nowrap}
 .player-score{background:rgba(0,0,0,.3);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;white-space:nowrap}
 .player-score:empty{display:none}
 .prompt{font-size:13px;font-weight:700;color:#ffe1a8;overflow:hidden;text-overflow:ellipsis}
@@ -450,8 +456,8 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
   .seat .meta .stars{font-size:10px}
   .backs{min-height:22px;margin-top:5px}
   .backs i{width:16px;height:22px;margin-left:-7px}
-  .field-cards{min-height:90px}
-  .field-cards .card{width:62px;height:90px;margin-left:-30px}
+  .field-cards{min-height:86px}
+  .field-cards .card{width:60px;height:86px;margin-left:-21px}
   .field-cards .card:first-child{margin-left:0}
   .player-zone{grid-template-columns:70px minmax(0,1fr) 70px;gap:6px;padding:6px;border-radius:16px}
   .player-head{font-size:15px;min-height:20px}
@@ -467,8 +473,8 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
   .seat .nm{font-size:14.5px}
   .match-label{font-size:12px;padding:5px 9px}
   .tbtn{font-size:12px;padding:6px 9px}
-  .field-cards .card{width:58px;height:84px;margin-left:-28px}
-  .field-cards{min-height:84px}
+  .field-cards .card{width:56px;height:80px;margin-left:-19px}
+  .field-cards{min-height:80px}
   .hand{--hcw:52px;height:58px;padding-top:12px}
   .hand .card{height:76px}
 }
@@ -500,7 +506,7 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
   .seat .meta{font-size:12px;margin-top:2px}
   .backs{display:none}
   .field-cards{min-height:82px}
-  .field-cards .card{width:58px;height:82px;margin-left:-24px}
+  .field-cards .card{width:58px;height:82px;margin-left:-20px}
   .field-cards .card:first-child{margin-left:0}
   .player-zone{grid-template-columns:84px minmax(0,1fr) 84px;gap:6px;padding:6px;border-radius:16px}
   .player-head{font-size:15px;min-height:20px}
@@ -517,7 +523,9 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
   .hand{--hcw:54px;height:58px;padding-top:12px}
   .hand .card{height:76px}
   .field-cards{min-height:76px}
-  .field-cards .card{width:54px;height:76px;margin-left:-22px}
+  .field-cards .card{width:54px;height:76px;margin-left:-18px}
+  .field-cards .card .cr{font-size:26px}
+  .field-cards .card .cbig{font-size:36px;bottom:6px}
   .field-cards .card:first-child{margin-left:0}
   .seat .avatar{width:28px;height:28px;font-size:13px}
 }
@@ -535,10 +543,10 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
   .player-head{min-height:18px;font-size:14px}
   .sel-msg{font-size:12px}
   .field-cards{min-height:70px}
-  .field-cards .card{width:50px;height:70px;margin-left:-20px}
+  .field-cards .card{width:50px;height:70px;margin-left:-16px}
   .field-cards .card:first-child{margin-left:0}
-  /* この大きさでは大きなマークが左上の数字・マークと重なるので消す */
-  .field-cards .card .cbig{display:none}
+  .field-cards .card .cr{font-size:24px;left:6px}
+  .field-cards .card .cbig{font-size:32px;bottom:5px}
 }
 /* 実際に横向きのときも設定パネルを横に並べる */
 @media(orientation:landscape) and (max-height:560px){
@@ -601,7 +609,7 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
   body.rotated .seat .meta{font-size:12px;margin-top:2px;white-space:nowrap;line-height:1.4}
   body.rotated .backs{display:none}
   body.rotated .field-cards{min-height:82px}
-  body.rotated .field-cards .card{width:58px;height:82px;margin-left:-24px}
+  body.rotated .field-cards .card{width:58px;height:82px;margin-left:-20px}
   body.rotated .field-cards .card:first-child{margin-left:0}
   body.rotated .player-zone{grid-template-columns:84px minmax(0,1fr) 84px;gap:6px;padding:6px;border-radius:16px}
   body.rotated .player-head{font-size:15px;min-height:20px}
@@ -623,7 +631,9 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
   body.rotated .hand{--hcw:54px;height:58px;padding-top:12px}
   body.rotated .hand .card{height:76px}
   body.rotated .field-cards{min-height:76px}
-  body.rotated .field-cards .card{width:54px;height:76px;margin-left:-22px}
+  body.rotated .field-cards .card{width:54px;height:76px;margin-left:-18px}
+  body.rotated .field-cards .card .cr{font-size:26px}
+  body.rotated .field-cards .card .cbig{font-size:36px;bottom:6px}
   body.rotated .field-cards .card:first-child{margin-left:0}
   body.rotated .seat .avatar{width:28px;height:28px;font-size:13px}
 }
@@ -641,9 +651,10 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
   body.rotated .player-head{min-height:18px;font-size:14px}
   body.rotated .sel-msg{font-size:12px}
   body.rotated .field-cards{min-height:70px}
-  body.rotated .field-cards .card{width:50px;height:70px;margin-left:-20px}
+  body.rotated .field-cards .card{width:50px;height:70px;margin-left:-16px}
   body.rotated .field-cards .card:first-child{margin-left:0}
-  body.rotated .field-cards .card .cbig{display:none}
+  body.rotated .field-cards .card .cr{font-size:24px;left:6px}
+  body.rotated .field-cards .card .cbig{font-size:32px;bottom:5px}
 }
 /* ===== 縦画面レイアウト（基本）：回転せず、相手は上に並べ、場は真ん中、
    手札は横幅いっぱいに2段、「パス」「出す」はその下に置く。
@@ -661,11 +672,11 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
   body:not(.rotated) .table{padding:8px 8px 6px}
   body:not(.rotated) .table-top{gap:4px}
   body:not(.rotated) .tbtn{min-height:38px;padding:5px 9px;font-size:12.5px}
-  /* 縦画面ではラベルと「やめる」を1行目、状態チップを横幅いっぱいの
-     2行目に置く。チップが無い時も2行目の高さは確保しておく
-     （効果が出た瞬間に場が縮んでカードが潰れないように） */
+  /* 縦画面でも上部は一行だけ：状態チップ（Jバック・逆回り・激縛りなど）と
+     「やめる」を並べ、その下にすぐ席を置く。勝ち抜きの連勝・残り人数は
+     出さないので、その分チップと席が上に上がり、場が広くなる。
+     チップが増えて入りきらない分は横スクロールで見る */
   body:not(.rotated) .match-label{font-size:12.5px;padding:5px 9px;white-space:normal;line-height:1.35}
-  body:not(.rotated) .status-chips{order:3;flex:1 1 100%;height:26px}
   body:not(.rotated) .status-chips span{font-size:11px;padding:4px 7px}
   body:not(.rotated) .arena{display:flex;flex-direction:column;margin:6px 0 2px}
   body:not(.rotated) .arena::before{inset:2% 1%}
@@ -684,25 +695,27 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
      最小高さを決めると、縦が足りない端末で場が下にはみ出して
      プレイヤーの枠・案内文字の上に乗ってしまう */
   body:not(.rotated) .field-zone{position:static;transform:none;flex:1 1 0;min-height:0;width:100%;container-type:size}
-  body:not(.rotated) .field-zone .field-cards{height:100%;min-height:0;align-items:center}
-  /* カードの高さ（--fch）から幅・重なり・左上の数字の大きさまで比例させる。
-     重なりだけ固定だと、場が小さい端末でカード同士が潰れて重なってしまう */
+  body:not(.rotated) .field-zone .field-cards{height:100%;min-height:0;align-items:center;--fch-cap:86px;--fch-div:1}
+  /* 場に何枚も出た時は、横幅に収まる大きさまで縮める。
+     全体の幅は カード幅0.697h＋(枚数-1)×ずらし0.457h なので、
+     枚数の段ごとにその係数で横幅を割って高さの上限にする */
+  body:not(.rotated) .field-zone .field-cards:has(.card:nth-child(9)){--fch-div:4.81}
+  body:not(.rotated) .field-zone .field-cards:has(.card:nth-child(11)){--fch-div:5.73}
+  body:not(.rotated) .field-zone .field-cards:has(.card:nth-child(13)){--fch-div:6.64}
+  body:not(.rotated) .field-zone .field-cards:has(.card:nth-child(15)){--fch-div:7.56}
+  /* カードの高さ（--fch）から幅・重なり・数字とマークの大きさまで比例させる。
+     最大の大きさは手札のカードと同じくらい（高さ86px）までで、
+     場の高さ・横幅が足りない時はその分だけ縮む */
   body:not(.rotated) .field-zone .field-cards .card{
-    --fch:min(82px,100cqh);
-    height:var(--fch);width:calc(var(--fch)*30/43);margin-left:calc(var(--fch)*-0.32);
+    --fch:min(var(--fch-cap),100cqh,calc(100cqw/var(--fch-div)));
+    height:var(--fch);width:calc(var(--fch)*30/43);margin-left:calc(var(--fch)*-0.24);
   }
   body:not(.rotated) .field-zone .field-cards .card:first-child{margin-left:0}
-  body:not(.rotated) .field-zone .field-cards .card .cr{font-size:calc(var(--fch)*0.23)}
-  body:not(.rotated) .field-zone .field-cards .card .cs{top:calc(var(--fch)*0.30);font-size:calc(var(--fch)*0.195)}
-  body:not(.rotated) .field-zone .field-cards .card.joker .cr{font-size:calc(var(--fch)*0.146)}
-  /* 場が小さくなってカードの高さが76pxを切ると、大きなマークが左上の
-     数字・マークと重なってしまう。その時だけ大きなマークを消す
-     （重ならない大きさでは今まで通り表示する） */
-  @container (max-height:75px){
-    .field-zone .field-cards .card .cbig{display:none}
-  }
+  body:not(.rotated) .field-zone .field-cards .card .cr{top:calc(var(--fch)*0.05);left:calc(var(--fch)*0.09);font-size:calc(var(--fch)*0.34)}
+  body:not(.rotated) .field-zone .field-cards .card .cbig{bottom:calc(var(--fch)*0.07);font-size:calc(var(--fch)*0.48)}
+  body:not(.rotated) .field-zone .field-cards .card.joker .cr{font-size:calc(var(--fch)*0.17)}
   body:not(.rotated) .field-ghost .field-cards{min-height:0}
-  body:not(.rotated) .field-ghost .field-cards .card{width:57px;height:82px;margin-left:-26px}
+  body:not(.rotated) .field-ghost .field-cards .card{width:60px;height:86px;margin-left:-21px}
   body:not(.rotated) .field-ghost .field-cards .card:first-child{margin-left:0}
   body:not(.rotated) .bubble{
     white-space:normal;border-radius:18px;padding:4px 12px;line-height:1.3;text-wrap:balance;
@@ -715,9 +728,10 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
   body:not(.rotated) .hand-col{grid-area:hand}
   body:not(.rotated) .act-pass{grid-area:pass;min-height:52px;font-size:17px}
   body:not(.rotated) .act-play{grid-area:play;min-height:52px;font-size:18px}
-  /* 案内文字は一行でも二行でも同じ高さに固定し、場の大きさが変わらないようにする */
+  /* 自分の見出しは案内文字だけ（「あなた」・連勝数は出さない）。
+     普段は一行で、その分場が広くなる。長い案内の時だけ二行になる */
   body:not(.rotated) .player-head{
-    font-size:15px;height:44px;min-height:44px;gap:2px 6px;flex-wrap:wrap;
+    font-size:15px;min-height:24px;gap:2px 6px;flex-wrap:wrap;
     align-content:center;line-height:1.35;
   }
   body:not(.rotated) .hand{--hcw:56px;height:auto;padding:15px 2px 3px}
@@ -733,12 +747,12 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
   body:not(.rotated) .seats[data-count="4"] .seat .avatar{width:24px;height:24px;font-size:12px}
   body:not(.rotated) .seats[data-count="4"] .seat .nm{font-size:14px}
   body:not(.rotated) .seats[data-count="4"] .seat .meta{font-size:11.5px;margin-top:2px}
-  body:not(.rotated) .arena:has(.seats[data-count="4"]) .field-zone .field-cards .card{--fch:min(74px,100cqh)}
+  body:not(.rotated) .arena:has(.seats[data-count="4"]) .field-zone .field-cards{--fch-cap:74px}
   body:not(.rotated) .arena:has(.seats[data-count="4"]) .field-zone .field-cards .card:first-child{margin-left:0}
-  body:not(.rotated) .arena:has(.seats[data-count="4"]) .field-ghost .field-cards .card{width:52px;height:74px;margin-left:-24px}
+  body:not(.rotated) .arena:has(.seats[data-count="4"]) .field-ghost .field-cards .card{width:52px;height:74px;margin-left:-18px}
   body:not(.rotated) .arena:has(.seats[data-count="4"]) .field-ghost .field-cards .card:first-child{margin-left:0}
   body:not(.rotated) .table:has(.seats[data-count="4"]) .player-zone{padding:6px}
-  body:not(.rotated) .table:has(.seats[data-count="4"]) .player-head{height:42px;min-height:42px}
+  body:not(.rotated) .table:has(.seats[data-count="4"]) .player-head{min-height:24px}
   body:not(.rotated) .table:has(.seats[data-count="4"]) .hand{padding-top:13px}
   body:not(.rotated) .table:has(.seats[data-count="4"]) .hand .card{height:70px}
   body:not(.rotated) .table:has(.seats[data-count="4"]) .hand-row:nth-child(2){margin-top:-34px}
@@ -754,8 +768,7 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
   body:not(.rotated) .hand-row:nth-child(2){margin-top:-34px}
   body:not(.rotated) .act-pass,body:not(.rotated) .act-play{min-height:46px}
   /* 5人対局は上の詰め方よりさらに少し詰める（場のカードは残りの高さに合わせて縮む） */
-  body:not(.rotated) .arena:has(.seats[data-count="4"]) .field-zone .field-cards .card{--fch:min(70px,100cqh)}
-  body:not(.rotated) .arena:has(.seats[data-count="4"]) .field-zone .field-cards .card .cbig{display:none}
+  body:not(.rotated) .arena:has(.seats[data-count="4"]) .field-zone .field-cards{--fch-cap:70px}
   body:not(.rotated) .table:has(.seats[data-count="4"]) .hand .card{height:66px}
   body:not(.rotated) .table:has(.seats[data-count="4"]) .hand-row:nth-child(2){margin-top:-32px}
   body:not(.rotated) .table:has(.seats[data-count="4"]) .act-pass,
@@ -770,9 +783,7 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
   body:not(.rotated) .table:has(.seats[data-count="4"]) .tbtn{min-height:32px}
   body:not(.rotated) .seats[data-count="4"] .seat{margin-bottom:48px;padding:4px}
   body:not(.rotated) .seats[data-count="4"] .seat .avatar{width:22px;height:22px}
-  body:not(.rotated) .arena:has(.seats[data-count="4"]) .field-zone .field-cards .card{--fch:min(62px,100cqh)}
-  body:not(.rotated) .arena:has(.seats[data-count="4"]) .field-zone .field-cards .card .cbig{display:none}
-  body:not(.rotated) .table:has(.seats[data-count="4"]) .player-head{height:41px;min-height:41px}
+  body:not(.rotated) .arena:has(.seats[data-count="4"]) .field-zone .field-cards{--fch-cap:62px}
   body:not(.rotated) .table:has(.seats[data-count="4"]) .hand{padding-top:11px}
   body:not(.rotated) .table:has(.seats[data-count="4"]) .hand .card{height:58px}
   body:not(.rotated) .table:has(.seats[data-count="4"]) .hand-row:nth-child(2){margin-top:-28px}
@@ -943,7 +954,6 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
       <button class="act-pass" id="pass-btn">パス</button>
       <div class="hand-col">
         <div class="player-head">
-          <span class="nm">あなた</span>
           <span class="player-score" id="player-score"></span>
           <span class="prompt" id="prompt"></span>
           <span class="sel-msg" id="sel-msg"></span>
@@ -3293,8 +3303,8 @@ function startMatch(){
     tends:G.players.map(p=>p.char?p.char.tend:null),
     tendScale:cfg.strength==="quirk"?1.6:cfg.strength==="normal"?0.8:0.4});
   const labelParts=[];
-  if(G.kachi)labelParts.push(`勝ち抜き・${G.kachi.wins}連勝・残り${kachiRemaining(G.kachi)}人`);
-  else if(cfg.matches>1)labelParts.push(`第${G.matchNo}/${cfg.matches}戦`);
+  /* 勝ち抜きの連勝・残り人数は対局画面に出さない（状態チップと席を上に上げるため） */
+  if(!G.kachi&&cfg.matches>1)labelParts.push(`第${G.matchNo}/${cfg.matches}戦`);
   if(cfg.strength==="quirk")labelParts.push("癖全開");
   if(ownTierMode()&&cfg.level>1)labelParts.push(`レベル${cfg.level}`);
   $("match-label").textContent=labelParts.join("・");
@@ -3401,23 +3411,27 @@ function animateFieldFlow(events){
   const ghost=$("field-ghost"),inner=$("field-ghost-cards"),arena=$("arena");
   if(!ghost||!inner)return;
   inner.innerHTML=cards.map(c=>cardHtml(c,"","div")).join("");
-  /* 写しの大きさも実際の場のカードに合わせる（縦画面では場のカードが縮むことがある） */
+  /* 写しの大きさも実際の場のカードに合わせる（縦画面では場のカードが縮むことがある）。
+     場が空で合わせる相手がいない時は、枚数が多くても横幅に収まる大きさにする */
   const fc=$("field-cards").querySelector(".card");
+  let gw,gh,overlap;
   if(fc){
-    /* 重なり幅も実際の場に合わせる（場のカードが小さい時に写しだけ
-       重なりすぎて潰れて見えないように） */
+    gw=fc.offsetWidth;gh=fc.offsetHeight;
     const fc2=$("field-cards").querySelectorAll(".card")[1];
-    const overlap=fc2?getComputedStyle(fc2).marginLeft:(-fc.offsetWidth*0.456)+"px";
-    inner.querySelectorAll(".card").forEach((el,i)=>{
-      el.style.width=fc.offsetWidth+"px";el.style.height=fc.offsetHeight+"px";
-      if(i>0)el.style.marginLeft=overlap;
-      /* 場のカードで大きなマークが消えている大きさなら、写しでも消す */
-      if(fc.offsetHeight<76){
-        const big=el.querySelector(".cbig");
-        if(big)big.style.display="none";
-      }
-    });
+    overlap=fc2?getComputedStyle(fc2).marginLeft:(-gw*0.34)+"px";
+  }else{
+    const aw=arena?arena.offsetWidth:640;
+    gh=Math.min(86,aw/(0.697+(cards.length-1)*0.457));
+    gw=gh*30/43;overlap=(-gh*0.24)+"px";
   }
+  inner.querySelectorAll(".card").forEach((el,i)=>{
+    el.style.width=gw+"px";el.style.height=gh+"px";
+    if(i>0)el.style.marginLeft=overlap;
+    /* 数字とマークもカードの高さに比例させる（縮んだ時に文字だけ大きくならないように） */
+    const cr=el.querySelector(".cr"),big=el.querySelector(".cbig");
+    if(cr)cr.style.fontSize=(el.classList.contains("joker")?gh*0.17:gh*0.34)+"px";
+    if(big)big.style.fontSize=gh*0.48+"px";
+  });
   /* 写しは実際の場のカードの位置に出す（縦・横で場の位置が違うため） */
   if(arena){
     const fr=rectInArena($("field-cards"),arena.getBoundingClientRect());
@@ -3998,7 +4012,7 @@ function startThinkTimer(){
 function stopThinkTimer(){if(G&&G.thinkTimer){clearTimeout(G.thinkTimer);G.thinkTimer=null}}
 /* ===== 描画 ===== */
 /* カードは左上の数字・マークと、大きく描くマークを出す。
-   場が小さくなって両者が重なる時だけ、CSS側で大きなマークを消す */
+   場のカードではCSS側で数字と大きなマークだけを大きく描く */
 function cardHtml(c,extra,tag){
   tag=tag||"button";
   if(c.joker)return `<${tag} class="card joker ${extra||""}" data-id="${c.id}" aria-label="ジョーカー"><span class="cr">JOKER</span><span class="cbig">★</span></${tag}>`;
@@ -4073,9 +4087,8 @@ function renderAll(){
     }
   }
   repositionBubbles(false);
-  /* 得点は各席と自分の見出しに表示する。勝ち抜きは連勝数を出す */
-  $("player-score").textContent=G.kachi?G.kachi.wins+"連勝"
-    :(cfg.matches>1?G.scores[myIndex()]+"点":"");
+  /* 得点制の時だけ自分の得点を出す（勝ち抜きの連勝数は出さない） */
+  $("player-score").textContent=(!G.kachi&&cfg.matches>1)?G.scores[myIndex()]+"点":"";
   renderHand();
 }
 function myIndex(){return G.players.findIndex(p=>p.isPlayer)}
