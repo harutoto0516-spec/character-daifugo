@@ -623,6 +623,7 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
   body.rotated .log-overlay{align-items:center;padding:14px}
   body.rotated .log-card{max-height:88dvw}
   body.rotated .result-card{max-height:92dvw}
+  body.rotated .confirm-card{max-height:92dvw}
   body.rotated .q-card{max-height:92dvw;overflow-y:auto}
 }
 /* 回転後の高さ（＝端末の横幅）が足りない端末向け */
@@ -797,6 +798,21 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
 .kachi-resume-btns{display:flex;gap:8px;flex-wrap:wrap}
 .kachi-continue{flex:1;min-width:210px;min-height:52px;border:none;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-size:16px;font-weight:800;font-family:inherit;cursor:pointer}
 .kachi-resume-btns .ghost-btn{min-height:52px}
+.kachi-resume-sub{font-size:12.5px;color:var(--sub);line-height:1.65;margin-top:9px}
+/* 「最初から」の確認（間違えて押して続きを消さないため） */
+.confirm-overlay{z-index:65}
+.confirm-card{
+  background:var(--panel);color:var(--ink);border-radius:22px;padding:22px 20px;width:100%;max-width:420px;
+  box-shadow:var(--shadow);max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;text-align:center;
+}
+.confirm-card h2{margin:0 0 8px;font-size:20px;line-height:1.45}
+.confirm-card p{margin:0;color:var(--sub);font-size:14px;line-height:1.75}
+.confirm-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.confirm-btns .ghost-btn{flex:1;min-height:56px;font-size:16px;white-space:nowrap}
+.confirm-fresh{
+  flex:1;min-height:56px;border:none;border-radius:999px;background:var(--red);color:#fff;
+  font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap;padding:8px 16px;
+}
 
 /* GitHub用：保存先と作者の小さな表示 */
 .credit{flex:1 1 100%;text-align:center;color:var(--sub);font-size:12.5px;line-height:1.8;margin:2px 0 0}
@@ -990,6 +1006,18 @@ body.in-game .wrap{height:min(100dvh,1040px);max-width:1100px;padding:10px 10px 
       <button class="ghost-btn" id="result-quit">設定に戻る</button>
       <button class="big-start" id="result-next">次の戦へ</button>
       <button class="result-random" id="result-random" style="display:none">ランダムに選び直して一戦</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 勝ち抜き「最初から」の確認 ============ -->
+<div class="overlay confirm-overlay" id="kachi-fresh-overlay">
+  <div class="confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="kachi-fresh-title" aria-describedby="kachi-fresh-desc">
+    <h2 id="kachi-fresh-title">本当に最初からやり直しますか？</h2>
+    <p id="kachi-fresh-desc"></p>
+    <div class="confirm-btns">
+      <button class="ghost-btn" id="kachi-fresh-cancel">やめておく</button>
+      <button class="confirm-fresh" id="kachi-fresh-ok">最初からやり直す</button>
     </div>
   </div>
 </div>
@@ -2638,6 +2666,27 @@ function onMembersConfigChange(){
   chosen=chosen.slice(0,needCount());
   renderStarFilter();renderPicker();updateStartBtn();
 }
+/* 「最初から」は間違えて押すと続きが消えてしまうので、確認を挟む。
+   「最初からやり直す」を選んだ時だけ続きを消して、今の設定で新しく始める */
+function closeKachiFreshConfirm(){$("kachi-fresh-overlay").classList.remove("show")}
+function openKachiFreshConfirm(){
+  if(!kachiSaved)return;
+  const remain=kachiSaved.pool.length-kachiSaved.beaten.length;
+  $("kachi-fresh-desc").textContent=
+    `保存された続き（${kachiSaved.wins}連勝・残り${remain}人）は消えて、今の設定で新しい勝ち抜きが始まります。最高記録は残ります。`;
+  $("kachi-fresh-overlay").classList.add("show");
+  $("kachi-fresh-cancel").focus();
+}
+$("kachi-fresh-cancel").onclick=closeKachiFreshConfirm;
+$("kachi-fresh-overlay").onclick=e=>{if(e.target===$("kachi-fresh-overlay"))closeKachiFreshConfirm()};
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&$("kachi-fresh-overlay").classList.contains("show"))closeKachiFreshConfirm();
+});
+$("kachi-fresh-ok").onclick=()=>{
+  if(!$("kachi-fresh-overlay").classList.contains("show")||!kachiSaved)return;
+  closeKachiFreshConfirm();
+  kachiPersist(null);startSeries();
+};
 /* 勝ち抜きの説明と最高記録。範囲（全104人／職員／サバイバー）を変えた時も出し直す */
 function renderKachiNote(){
   const box=$("kachi-note");
@@ -2651,13 +2700,14 @@ function renderKachiNote(){
     const remain=kachiSaved.pool.length-kachiSaved.beaten.length;
     html+=`<div class="kachi-resume"><div class="kachi-resume-note">保存された続きがあります（${savedCfgLabel(kachiSaved.cfg)}）</div>`
       +`<div class="kachi-resume-btns"><button class="kachi-continue" id="kachi-continue-btn">続きから（${kachiSaved.wins}連勝・残り${remain}人）</button>`
-      +`<button class="ghost-btn" id="kachi-fresh-btn">最初から</button></div></div>`;
+      +`<button class="ghost-btn" id="kachi-fresh-btn">最初から</button></div>`
+      +`<div class="kachi-resume-sub">「続きから」は、保存した時の強さ・人数・範囲・ルールで再開します。今ここで設定を変えても、続きには入りません（変えた設定で遊ぶ時は「最初から」です）。</div></div>`;
   }
   box.innerHTML=html;
   $("start-btn").style.display=kachiSaved?"none":"";
   if(kachiSaved){
     $("kachi-continue-btn").onclick=resumeKachi;
-    $("kachi-fresh-btn").onclick=()=>{kachiPersist(null);startSeries()};
+    $("kachi-fresh-btn").onclick=openKachiFreshConfirm;
   }
 }
 function onFormatChange(){
