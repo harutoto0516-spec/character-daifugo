@@ -2731,12 +2731,9 @@ segInit("matches-seg","matches",v=>v==="kachinuki"?0:Number(v),onFormatChange);
 segInit("pick-seg","pick",null,()=>{renderStarFilter();renderPicker();updateStartBtn()});
 segInit("pool-seg","pool",null,()=>{chosen=[];onMembersConfigChange();renderKachiNote()});
 renderCountSeg();renderRules();renderStarFilter();renderPicker();
-/* 保存された続きがあれば、開いてすぐ「続きから」が見えるよう勝ち抜きを選んでおく */
-if(kachiSaved){
-  cfg.matches=0;
-  $("matches-seg").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v==="kachinuki"));
-  onFormatChange();
-}
+/* 開いた時の初期選択は、保存された勝ち抜きの続きがあっても「一戦だけ」
+   （cfg.matches=1 と matches-seg の .on が初期値）。続きは「勝ち抜き」を
+   選んだ時に renderKachiNote で「続きから／最初から」として出る */
 /* ===== キャラ紹介 =====
    一言は TEND の傾向パラメータ（革命・温存・ペア・8切り等・パス・勢い・変な手）
    の動きに、性格の理由をほんの少しだけ添えたもの。パラメータを変えたら一言も合わせること。
